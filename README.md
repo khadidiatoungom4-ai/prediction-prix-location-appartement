@@ -22,6 +22,34 @@ Ce projet consiste à développer un modèle de Machine Learning capable de pré
 - `reports/` : graphiques et résultats.
 - `requirements.txt` : dépendances Python.
 
+### Données
+
+Un seul dataset est utilisé : `data/raw/apartments_for_rent_classified_10K.csv` (10 000 annonces).
+Il est versionné sur GitHub : un `git pull` suffit pour l'avoir. Les fichiers de `data/processed/`
+ne sont **pas** sur GitHub : chacun les régénère en exécutant le notebook de prétraitement.
+
+### Notebooks (à exécuter dans l'ordre)
+
+| Notebook | Étape | Entrée | Sortie |
+|---|---|---|---|
+| `01_exploration_donnees.ipynb` | EDA | `data/raw/…10K.csv` | constats, graphiques |
+| `02_pretraitement.ipynb` | Prétraitement | `data/raw/…10K.csv` | `data/processed/apartments_clean.csv` |
+| `03_modelisation.ipynb` | Modélisation | `data/processed/apartments_clean.csv` | modèles entraînés |
+
+Règle contre les fuites de données : le notebook 02 n'applique que des règles fixes (doublons,
+filtres, création et encodage de variables). Tout ce qui est calculé à partir des données
+(imputation par la médiane, fréquence des villes, standardisation) se fait dans le notebook 03,
+après le découpage train/test, sur le train uniquement.
+
+### Lancer le projet
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+jupyter notebook                   # puis ouvrir les notebooks dans l'ordre
+```
+
 ## 4. Technologies
 
 - Python

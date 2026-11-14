@@ -20,9 +20,14 @@ desktop.ini
 *.pkl
 *.joblib
 
-# Données volumineuses
+# Fichiers ajoutés par Windows lors d'un téléchargement
+*:Zone.Identifier
+
+# Données : seul le dataset brut 10K est partagé sur GitHub.
+# Les données traitées se régénèrent avec : python src/preprocessing.py
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/apartments_for_rent_classified_10K.csv
 
 data/processed/*
 !data/processed/.gitkeep
